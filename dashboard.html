@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova AI - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .container { 
+            display: flex; 
+            flex-direction: column; 
+            height: 100vh; 
+        }
+        
+        /* Top Menu ẩn mặc định */
+        .top-menu {
+            display: none;
+            background: #ffb7c5;
+            padding: 15px;
+            justify-content: center;
+            gap: 30px;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+        }
+        .top-menu.active { 
+            display: flex; 
+            animation: slideDown 0.3s ease; 
+        }
+
+        .main-layout { 
+            display: flex; 
+            flex: 1;
+            position: relative; 
+        }
+
+        /* Sidebar bên trái */
+        .sidebar {
+            width: 240px;
+            padding: 20px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 45px;
+            background: #f0fdf9;
+        }
+        .hamburger {
+            width: 50px; 
+            height: 50px; 
+            background: #eee;
+            border-radius: 8px; 
+            display: flex; 
+            flex-direction: column;
+            justify-content: center; 
+            align-items: center; 
+            gap: 4px; 
+            border: 1px solid #ccc;
+        }
+
+        .hamburger span { 
+            width: 30px; 
+            height: 3px; 
+            background: #555; 
+            border-radius: 2px; 
+        }
+
+        .side-btn {
+            background: #d1eee1; 
+            padding: 15px 5px; 
+            font-style: italic;
+            border-radius: 8px; 
+            border: 1px solid var(--primary-teal);
+            font-size: clamp(16px, 2.5vw, 30px); 
+        }
+
+        /* Vùng nội dung chính */
+        .content {
+            flex: 1; 
+            display: flex; 
+            flex-direction: column;
+            align-items: center; 
+            justify-content: center; 
+            padding: 20px;
+        }
+        .robot { 
+            width: 150px; 
+            max-width: 40vw; 
+            animation: bounce 3s infinite; 
+        }
+
+        .speech-bubble {
+            background: #fff; 
+            border: 2px solid var(--primary-teal);
+            padding: 10px 20px;
+            border-radius: 20px; margin: 15px 0;
+            position: relative; 
+            box-shadow: 4px 4px 0 var(--primary-teal);
+            font-size: clamp(1.5rem, 5vw, 4rem);; 
+            font-weight: bold;
+        }
+
+        .search-box {
+            width: 100%; max-width: 600px;
+            border: 1px solid #ccc; border-radius: 15px;
+            padding: 15px; background: white;
+            color: #777; 
+            font-size: clamp(14px, 2vw, 24px);
+            margin-bottom: 5px;
+        }
+        .search-box ul { 
+            list-style: none; 
+            margin-bottom: 10px;
+         }
+
+        .search-box li { 
+            color: #777; 
+            font-size: 0.9em; 
+            margin-bottom: 5px; 
+        }
+        .input-group {
+            display: flex; 
+            align-items: center; 
+            border: 1px solid #ddd;
+            border-radius: 20px; 
+            padding: 5px 10px;
+        }
+
+        .input-group input { 
+            border: none; 
+            outline: none; 
+            width: 100%; 
+            padding: 5px; 
+            font-size: 16px; 
+            border: none; 
+            outline: none; 
+            width: 100%; 
+            padding: 5px;
+        }
+
+        .top-menu .btn-style {
+            font-size: clamp(18px, 3vw, 36px);
+        }
+
+        @keyframes bounce { 
+            0%, 
+            100% { transform: translateY(0); } 
+            50% { transform: translateY(-10px); } 
+        }
+
+        @keyframes slideDown { 
+            from { transform: translateY(-100%); } 
+            to { transform: translateY(0); } 
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            .sidebar { width: 80px; }
+            .side-btn { font-size: 12px; }
+            .top-menu .btn-style { padding: 5px 10px; font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container fade-in">
+        <div id="topMenu" class="top-menu">
+            <button class="btn-style" style="background: #ff9aa2; padding: 8px 15px; border-radius: 15px;">Mẹo</button>
+            <button class="btn-style" style="background: #b28dff; padding: 8px 15px; border-radius: 15px;">Kiểm tra</button>
+            <button class="btn-style" style="background: #85e3ff; padding: 8px 15px; border-radius: 15px;">Giám sát</button>
+        </div>
+
+        <div class="main-layout">
+            <div class="sidebar">
+                <button class="hamburger btn-style" onclick="toggleMenu()">
+                    <span></span><span></span><span></span>
+                </button>
+                <button class="side-btn btn-style" onclick="location.href='settings.html'">Trẻ em</button>
+                <button class="side-btn btn-style">Già</button>
+            </div>
+
+            <div class="content">
+                <img src="https://cdn-icons-png.flaticon.com/512/4712/4712035.png" alt="Robot" class="robot">
+                <div class="speech-bubble">Hỏi AI của bạn ...?</div>
+                <div class="search-box">
+                    <ul>
+                        <li>• Tâm trạng hôm nay của bạn?</li>
+                        <li>• Đề xuất hoạt động...</li>
+                        <li>• Đề xuất trò chơi...</li>
+                    </ul>
+                    <div class="input-group">
+                        <span>🔍</span>
+                        <input type="text" placeholder="Gõ điều bạn muốn...">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('topMenu').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
